@@ -1,0 +1,24 @@
+# Build outputs, SDK and NuGet caches, and local release binaries.
+[Bb]in/
+[Oo]bj/
+/build/
+/release/
+
+# Local history and hardware diagnostics.
+/archive/
+/diagnostics/
+/experiments/hp-charge/*.csv
+/experiments/hp-charge/*.json
+/experiments/hp-charge/*.jsonl
+*.log
+*.etl
+*.dmp
+*.pdb
+*.binlog
+
+# Local IDE and Codex files.
+.vs/
+*.user
+*.suo
+/.codex/
+/AGENTS.override.md

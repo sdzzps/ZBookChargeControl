@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWinUI>true</UseWinUI>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <ApplicationManifest>ZBookChargeControl.manifest</ApplicationManifest>
+    <ApplicationIcon>bin\obj\icons\Eco.ico</ApplicationIcon>
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/ZBookChargeControl</PathMap>
+    <PublishDir>bin\publish\</PublishDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(QA)'=='true'">
+    <DefineConstants>$(DefineConstants);QA</DefineConstants>
+    <Product>ZBookChargeControl QA</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="tests\Checks.cs" Condition="'$(QA)'=='true'" />
+    <Compile Include="src\*.cs" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <ApplicationDefinition Include="App.xaml" />
+    <EmbeddedResource Include="bin\obj\icons\*.ico" LogicalName="%(Filename)%(Extension)" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001" />
+    <PackageReference Include="System.Management" Version="10.0.16" />
+  </ItemGroup>
+</Project>
